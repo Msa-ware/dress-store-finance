@@ -5,8 +5,11 @@
 // una "Tienda 3" o se agrega una categoría, solo se cambia este archivo.
 // ---------------------------------------------------------------------------
 
-/** Tiendas físicas del negocio. */
-export const TIENDAS = ['Ensueno de Quinceanera', 'Valerys Dreams'];
+/**
+ * Tiendas físicas del negocio, más un "cajón" aparte para gastos personales
+ * (no es una tienda real, pero se filtra/reporta igual que una más).
+ */
+export const TIENDAS = ['Ensueno de Quinceanera', 'Valerys Dreams', 'Gastos Personales'];
 
 /** Opciones del selector de tienda en la cabecera (incluye "Ambas"). */
 export const OPCIONES_TIENDA = ['Ambas', ...TIENDAS];
@@ -17,14 +20,21 @@ export const TIPOS = ['Ingreso', 'Egreso'];
 /** Periodos disponibles para filtrar los dashboards. */
 export const PERIODOS = ['Día', 'Semana', 'Mes', 'Año'];
 
-/** Todas las categorías posibles. */
+/**
+ * Todas las categorías posibles.
+ * Nota: "Alquiler" (a secas) ya no se ofrece para registrar — se reemplazó por
+ * "Alquiler Estreno" / "Alquiler Vitrina" — pero se mantiene reconocida en
+ * src/theme/categorias.js para que los movimientos antiguos sigan viéndose bien.
+ */
 export const CATEGORIAS = [
-  'Alquiler',
+  'Alquiler Estreno',
+  'Alquiler Vitrina',
   'Venta',
   'Ajustes/Costura',
   'Mantenimiento/Tintorería',
   'Servicios',
   'Trabajadora',
+  'Motorizado',
   'Otros',
 ];
 
@@ -33,8 +43,15 @@ export const CATEGORIAS = [
  * Se usa en el formulario de registro para mostrar solo lo relevante.
  */
 export const CATEGORIAS_POR_TIPO = {
-  Ingreso: ['Alquiler', 'Venta', 'Otros'],
-  Egreso: ['Ajustes/Costura', 'Mantenimiento/Tintorería', 'Servicios', 'Trabajadora', 'Otros'],
+  Ingreso: ['Alquiler Estreno', 'Alquiler Vitrina', 'Venta', 'Otros'],
+  Egreso: [
+    'Ajustes/Costura',
+    'Mantenimiento/Tintorería',
+    'Servicios',
+    'Motorizado',
+    'Trabajadora',
+    'Otros',
+  ],
 };
 
 /** Categoría de egreso especial: pago a una trabajadora (sueldo + comisión). */

@@ -8,18 +8,33 @@
 // Mantener esta paleta dentro de la familia fucsia / rosa / violeta.
 // ---------------------------------------------------------------------------
 import {
-  Shirt,
   Tags,
   Scissors,
   Sparkles,
   Plug,
   HandCoins,
-  MoreHorizontal,
+  Footprints,
 } from 'lucide-react';
+import IconoVestido from '../components/icons/IconoVestido';
+import IconoMoto from '../components/icons/IconoMoto';
 
 export const TEMA_CATEGORIAS = {
+  // "Alquiler Estreno": vestidos que se alquilan como estreno (nuevos/primer uso).
+  'Alquiler Estreno': {
+    icono: IconoVestido,
+    color: '#0ea5e9', // celeste
+    claseChip: 'bg-sky-100 text-sky-600',
+  },
+  // "Alquiler Vitrina": vestidos de vitrina/exhibición (el fucsia que ya se usaba).
+  'Alquiler Vitrina': {
+    icono: IconoVestido,
+    color: '#c026d3',
+    claseChip: 'bg-marca-100 text-marca-700',
+  },
+  // "Alquiler" a secas ya no se ofrece en el formulario, pero se conserva aquí
+  // para que los movimientos antiguos con esa categoría se sigan viendo bien.
   Alquiler: {
-    icono: Shirt,
+    icono: IconoVestido,
     color: '#c026d3',
     claseChip: 'bg-marca-100 text-marca-700',
   },
@@ -48,8 +63,15 @@ export const TEMA_CATEGORIAS = {
     color: '#be185d',
     claseChip: 'bg-rose-100 text-rose-700',
   },
+  Motorizado: {
+    icono: IconoMoto,
+    color: '#d97706',
+    claseChip: 'bg-amber-100 text-amber-700',
+  },
+  // "Otros" en Ingresos suele ser venta de accesorios sueltos (zapatillas,
+  // bata, tiaras, etc.) — un ícono de calzado representa bien ese variado.
   Otros: {
-    icono: MoreHorizontal,
+    icono: Footprints,
     color: '#a78bfa',
     claseChip: 'bg-violet-100 text-violet-700',
   },

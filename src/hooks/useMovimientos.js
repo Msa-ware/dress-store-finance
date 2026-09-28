@@ -26,19 +26,42 @@ export function useTransaccionesEnContexto() {
 }
 
 /**
- * Movimientos de un tipo concreto ('Ingreso' | 'Egreso') dentro del contexto,
- * con filtros locales opcionales de texto y categoría. Ordenados por fecha desc.
+ * Transacciones de la(s) tienda(s) seleccionada(s), SIN filtrar por periodo.
+ * Se usa como "universo" cuando hay una búsqueda de texto: un contrato puede
+ * tener abonos en distintos meses, así que buscar por su número debe
+ * encontrarlos a todos, no solo los del mes que se está mirando.
+ */
+export function useTransaccionesPorTienda() {
+  const { transacciones } = useTransacciones();
+  const { tiendasActivas } = useFiltros();
+
+  return useMemo(() => {
+    const tiendasSet = new Set(tiendasActivas);
+    return transacciones.filter((t) => tiendasSet.has(t.tienda));
+  }, [transacciones, tiendasActivas]);
+}
+
+/**
+ * Movimientos de un tipo concreto ('Ingreso' | 'Egreso'), con filtros locales
+ * opcionales de texto y categoría. Ordenados por fecha desc.
+ *
+ * Si `texto` tiene algo escrito, la búsqueda ignora el periodo (Día/Semana/
+ * Mes/Año) y busca en todas las fechas de la tienda seleccionada — así se
+ * puede encontrar, por ejemplo, un contrato pagado en abonos de meses
+ * distintos. Sin texto, se respeta el periodo como siempre.
  *
  * @param {'Ingreso'|'Egreso'} tipo
  * @param {{ texto?: string, categoria?: string|null }} [opciones]
  */
 export function useMovimientos(tipo, { texto = '', categoria = null } = {}) {
   const enContexto = useTransaccionesEnContexto();
+  const porTienda = useTransaccionesPorTienda();
 
   return useMemo(() => {
     const q = normalizar(texto).trim();
+    const base = q ? porTienda : enContexto;
 
-    return enContexto
+    return base
       .filter((t) => t.tipo === tipo)
       .filter((t) => (categoria ? t.categoria === categoria : true))
       .filter((t) => {
@@ -54,5 +77,10 @@ export function useMovimientos(tipo, { texto = '', categoria = null } = {}) {
         );
       })
       .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-  }, [enContexto, tipo, texto, categoria]);
+  }, [enContexto, porTienda, tipo, texto, categoria]);
+}
+
+/** true si, dado un texto de búsqueda, los resultados ignoran el periodo actual. */
+export function esBusquedaGlobal(texto) {
+  return normalizar(texto).trim().length > 0;
 }

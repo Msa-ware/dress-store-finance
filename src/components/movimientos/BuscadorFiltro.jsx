@@ -2,8 +2,9 @@
 // Barra intermedia: buscador por palabra clave + filtro de categoría en
 // "pills" deslizables horizontalmente.
 // ---------------------------------------------------------------------------
-import { Search, X } from 'lucide-react';
+import { Search, X, Clock } from 'lucide-react';
 import { temaDeCategoria } from '../../theme/categorias';
+import { esBusquedaGlobal } from '../../hooks/useMovimientos';
 
 export default function BuscadorFiltro({
   texto,
@@ -12,6 +13,8 @@ export default function BuscadorFiltro({
   onCategoria,
   categorias,
 }) {
+  const buscandoGlobal = esBusquedaGlobal(texto);
+
   return (
     <div className="space-y-3">
       {/* Buscador */}
@@ -24,7 +27,7 @@ export default function BuscadorFiltro({
           type="text"
           value={texto}
           onChange={(e) => onTexto(e.target.value)}
-          placeholder="Buscar por descripción, categoría o tienda…"
+          placeholder="Buscar por contrato, descripción, categoría…"
           className="w-full rounded-2xl bg-white py-2.5 pl-9 pr-9 text-sm text-slate-700 shadow-suave ring-1 ring-marca-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-marca-400"
         />
         {texto && (
@@ -37,6 +40,14 @@ export default function BuscadorFiltro({
           </button>
         )}
       </div>
+
+      {/* Aviso: mientras se busca, se ignora el periodo (Día/Semana/Mes/Año) */}
+      {buscandoGlobal && (
+        <p className="flex items-center gap-1.5 px-1 text-[11px] font-medium text-marca-500">
+          <Clock size={12} />
+          Buscando en todas las fechas (no solo en el periodo elegido arriba)
+        </p>
+      )}
 
       {/* Pills de categoría */}
       <div className="sin-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">

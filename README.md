@@ -47,6 +47,15 @@ npm run preview   # sirve /dist localmente para probar
 - **Pago a trabajadora:** en un **Egreso**, elige la categoría **"Trabajadora"** y
   aparecen los campos **Nombre**, **Sueldo** y **Comisión** en vez del monto normal —
   el total del egreso (lo que se suma a los gastos) se calcula solo (Sueldo + Comisión).
+- **Alquiler Estreno / Alquiler Vitrina:** el alquiler se registra como una de estas dos
+  categorías — Estreno (ícono celeste) o Vitrina (ícono fucsia) — para diferenciar el
+  tipo de vestido alquilado.
+- **Motorizado:** categoría de Egreso para gastos de delivery/mensajería (ícono de moto).
+- **Gastos Personales:** aparece como una tienda más en el selector — úsala para separar
+  gastos que no son del negocio sin mezclarlos con las cuentas de las tiendas.
+- **Buscar por contrato:** al escribir algo en el buscador (Ingresos/Egresos), la
+  búsqueda ignora el periodo elegido y revisa **todas las fechas** de la tienda
+  seleccionada — así encuentras un contrato aunque sus abonos estén en meses distintos.
 
 ---
 
@@ -68,10 +77,11 @@ src/
 ├── components/
 │   ├── ui/          Piezas base: Tarjeta, Boton, Badge, Modal, ControlSegmentado…
 │   ├── layout/      Header, TabBar
-│   ├── filtros/     SelectorTienda, SelectorPeriodo
+│   ├── filtros/     SelectorTienda, SelectorPeriodo, NavegadorPeriodo
 │   ├── dashboard/   TarjetaResumen, GraficoDona, GraficoBarras, GraficoComparativo
 │   ├── movimientos/ TarjetaMovimiento, ListaMovimientos, BuscadorFiltro
-│   └── registro/    FormularioMovimiento
+│   ├── registro/    FormularioMovimiento
+│   └── icons/       Íconos a medida que no trae lucide-react (vestido, moto)
 └── pages/           PaginaIngresos, PaginaEgresos, PaginaBalance, PaginaAdmin
 ```
 
