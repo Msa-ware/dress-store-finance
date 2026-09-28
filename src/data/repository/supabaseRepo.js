@@ -14,6 +14,7 @@
 //   descripcion text
 //   contrato text        (N° de contrato del cliente, opcional)
 //   abono integer        (N° de abono/pago parcial, opcional)
+//   cancelado boolean    (contrato pagado al 100%, default false)
 //   metodo_pago text     (Efectivo/BCP/Yape/Plin/Otros, opcional)
 //   trabajador text      (nombre, solo categoría "Trabajadora")
 //   sueldo numeric       (solo categoría "Trabajadora")
@@ -40,6 +41,7 @@ function desdeFila(fila) {
     descripcion: fila.descripcion ?? '',
     contrato: fila.contrato ?? null,
     abono: fila.abono ?? null,
+    cancelado: Boolean(fila.cancelado),
     // La columna en la BD es "metodo_pago" (snake_case); en la app se usa metodoPago.
     metodoPago: fila.metodo_pago ?? null,
     trabajador: fila.trabajador ?? null,
@@ -59,6 +61,7 @@ function haciaFila(datos) {
     descripcion: (datos.descripcion ?? '').trim(),
     contrato: datos.contrato || null,
     abono: datos.abono ?? null,
+    cancelado: Boolean(datos.cancelado),
     metodo_pago: datos.metodoPago || null,
     trabajador: datos.trabajador || null,
     sueldo: datos.sueldo ?? null,

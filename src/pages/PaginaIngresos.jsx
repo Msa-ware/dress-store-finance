@@ -10,7 +10,7 @@ import TarjetaResumen from '../components/dashboard/TarjetaResumen';
 import GraficoDona from '../components/dashboard/GraficoDona';
 import BuscadorFiltro from '../components/movimientos/BuscadorFiltro';
 import ListaMovimientos from '../components/movimientos/ListaMovimientos';
-import { useMovimientos } from '../hooks/useMovimientos';
+import { useContratosCancelados, useMovimientos } from '../hooks/useMovimientos';
 import { porCategoria } from '../utils/calculos';
 import { CATEGORIAS_POR_TIPO } from '../config/constants';
 
@@ -21,6 +21,7 @@ export default function PaginaIngresos() {
 
   // Lista ya filtrada por tienda + periodo (global) y texto + categoría (local)
   const ingresos = useMovimientos('Ingreso', { texto, categoria });
+  const contratosCancelados = useContratosCancelados();
 
   // Para los totales y el gráfico usamos SIN el filtro local, así el dashboard
   // resume todo el periodo aunque el usuario esté buscando algo puntual.
@@ -63,6 +64,7 @@ export default function PaginaIngresos() {
         <ListaMovimientos
           transacciones={ingresos}
           mensajeVacio="No hay ingresos que coincidan"
+          contratosCancelados={contratosCancelados}
         />
       </div>
     </div>

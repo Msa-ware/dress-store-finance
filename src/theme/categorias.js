@@ -14,6 +14,7 @@ import {
   Plug,
   HandCoins,
   Footprints,
+  UtensilsCrossed,
 } from 'lucide-react';
 import IconoVestido from '../components/icons/IconoVestido';
 import IconoMoto from '../components/icons/IconoMoto';
@@ -67,6 +68,11 @@ export const TEMA_CATEGORIAS = {
     icono: IconoMoto,
     color: '#d97706',
     claseChip: 'bg-amber-100 text-amber-700',
+  },
+  Comida: {
+    icono: UtensilsCrossed,
+    color: '#ea580c',
+    claseChip: 'bg-orange-100 text-orange-700',
   },
   // "Otros" en Ingresos suele ser venta de accesorios sueltos (zapatillas,
   // bata, tiaras, etc.) — un ícono de calzado representa bien ese variado.

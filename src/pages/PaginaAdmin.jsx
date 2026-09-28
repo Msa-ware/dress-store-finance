@@ -14,7 +14,7 @@ import ControlSegmentado from '../components/ui/ControlSegmentado';
 import ListaMovimientos from '../components/movimientos/ListaMovimientos';
 import FormularioMovimiento from '../components/registro/FormularioMovimiento';
 import { useTransacciones } from '../context/TransaccionesContext';
-import { useTransaccionesEnContexto } from '../hooks/useMovimientos';
+import { useContratosCancelados, useTransaccionesEnContexto } from '../hooks/useMovimientos';
 
 export default function PaginaAdmin() {
   const {
@@ -25,6 +25,7 @@ export default function PaginaAdmin() {
     reiniciarDatos,
   } = useTransacciones();
   const enContexto = useTransaccionesEnContexto();
+  const contratosCancelados = useContratosCancelados();
 
   // Qué registros mostrar: los del periodo/tienda actual o absolutamente todos.
   const [alcance, setAlcance] = useState('Periodo');
@@ -89,6 +90,7 @@ export default function PaginaAdmin() {
           onEditar={abrirEditar}
           onEliminar={(t) => setAEliminar(t)}
           mensajeVacio="Aún no hay registros"
+          contratosCancelados={contratosCancelados}
         />
       </Tarjeta>
 

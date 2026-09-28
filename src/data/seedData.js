@@ -49,6 +49,7 @@ export const TRANSACCIONES_SEMILLA = [
     descripcion: 'Vestido lila con pedrería',
     contrato: '000038',
     abono: 2,
+    cancelado: true,
     metodoPago: 'Yape',
   },
   {

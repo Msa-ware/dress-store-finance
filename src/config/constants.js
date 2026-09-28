@@ -35,6 +35,7 @@ export const CATEGORIAS = [
   'Servicios',
   'Trabajadora',
   'Motorizado',
+  'Comida',
   'Otros',
 ];
 
@@ -49,6 +50,7 @@ export const CATEGORIAS_POR_TIPO = {
     'Mantenimiento/Tintorería',
     'Servicios',
     'Motorizado',
+    'Comida',
     'Trabajadora',
     'Otros',
   ],

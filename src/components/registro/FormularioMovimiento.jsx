@@ -27,6 +27,7 @@ function estadoDesde(inicial) {
       descripcion: inicial.descripcion ?? '',
       contrato: inicial.contrato ?? '',
       abono: inicial.abono != null ? String(inicial.abono) : '',
+      cancelado: Boolean(inicial.cancelado),
       metodoPago: inicial.metodoPago ?? '',
       trabajador: inicial.trabajador ?? '',
       sueldo: inicial.sueldo != null ? String(inicial.sueldo) : '',
@@ -42,6 +43,7 @@ function estadoDesde(inicial) {
     descripcion: '',
     contrato: '',
     abono: '',
+    cancelado: false,
     metodoPago: '',
     trabajador: '',
     sueldo: '',
@@ -90,9 +92,10 @@ export default function FormularioMovimiento({ inicial, onGuardar, onCancelar })
       return {
         ...limpiarSegunCategoria(f, categoriaValida),
         tipo,
-        // Si pasa a Egreso, contrato/abono no tienen sentido.
+        // Si pasa a Egreso, contrato/abono/cancelado no tienen sentido.
         contrato: tipo === 'Egreso' ? '' : f.contrato,
         abono: tipo === 'Egreso' ? '' : f.abono,
+        cancelado: tipo === 'Egreso' ? false : f.cancelado,
       };
     });
   };
@@ -135,6 +138,7 @@ export default function FormularioMovimiento({ inicial, onGuardar, onCancelar })
         descripcion: form.descripcion.trim(),
         contrato: form.contrato.trim() || null,
         abono: form.abono ? Number(form.abono) : null,
+        cancelado: esAbonoDeContrato ? Boolean(form.cancelado) : false,
         metodoPago: form.metodoPago || null,
         trabajador: esPagoTrabajadora ? form.trabajador.trim() || null : null,
         sueldo: esPagoTrabajadora && form.sueldo ? Number(form.sueldo) : null,
@@ -281,6 +285,22 @@ export default function FormularioMovimiento({ inicial, onGuardar, onCancelar })
             />
           </Campo>
         </div>
+      )}
+
+      {/* Marca el contrato como pagado al 100% (aplica a todos sus abonos) */}
+      {esAbonoDeContrato && (
+        <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-marca-200">
+          <input
+            type="checkbox"
+            checked={form.cancelado}
+            onChange={(e) => set('cancelado', e.target.checked)}
+            className="h-4 w-4 rounded border-marca-300 text-marca-600 focus:ring-marca-400"
+          />
+          <span className="text-sm font-medium text-slate-700">
+            Contrato cancelado{' '}
+            <span className="font-normal text-slate-400">(pagado al 100%)</span>
+          </span>
+        </label>
       )}
 
       {/* Método de pago */}

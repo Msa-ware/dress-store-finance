@@ -84,3 +84,22 @@ export function useMovimientos(tipo, { texto = '', categoria = null } = {}) {
 export function esBusquedaGlobal(texto) {
   return normalizar(texto).trim().length > 0;
 }
+
+/**
+ * Conjunto (Set) con los números de contrato que ya están 100% pagados.
+ * "Cancelado" se marca en el abono que completa el pago, pero debe verse
+ * reflejado en TODOS los abonos de ese contrato (aunque estén en periodos o
+ * tiendas distintas) — por eso se calcula sobre TODAS las transacciones, sin
+ * aplicar ningún filtro.
+ */
+export function useContratosCancelados() {
+  const { transacciones } = useTransacciones();
+
+  return useMemo(() => {
+    const set = new Set();
+    for (const t of transacciones) {
+      if (t.contrato && t.cancelado) set.add(t.contrato);
+    }
+    return set;
+  }, [transacciones]);
+}

@@ -12,6 +12,7 @@ export default function ListaMovimientos({
   onEditar,
   onEliminar,
   mensajeVacio,
+  contratosCancelados,
 }) {
   const grupos = useMemo(() => agruparPorDia(transacciones), [transacciones]);
 
@@ -45,6 +46,7 @@ export default function ListaMovimientos({
                 transaccion={t}
                 onEditar={onEditar}
                 onEliminar={onEliminar}
+                contratoCancelado={Boolean(t.contrato) && contratosCancelados?.has(t.contrato)}
               />
             ))}
           </div>

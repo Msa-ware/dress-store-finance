@@ -44,6 +44,10 @@ npm run preview   # sirve /dist localmente para probar
   poner **N° de contrato** (ej. `000041`), **N° de abono** (1, 2, 3…) y **método de pago**
   (Efectivo/BCP/Yape/Plin/Otros). Aparecen como etiquetas de color en la tarjeta del
   movimiento, y también se pueden buscar (ej. escribir "000041" o "Yape" en el buscador).
+- **Contrato cancelado:** al registrar el abono que **completa el pago** de un vestido,
+  marca el check **"Contrato cancelado (pagado al 100%)"**. A partir de ahí, ese abono
+  (y también los abonos anteriores del mismo contrato, aunque estén en otro mes) muestran
+  una etiqueta roja grande **"CANCELADO"** bien visible, en Ingresos y en Registro.
 - **Pago a trabajadora:** en un **Egreso**, elige la categoría **"Trabajadora"** y
   aparecen los campos **Nombre**, **Sueldo** y **Comisión** en vez del monto normal —
   el total del egreso (lo que se suma a los gastos) se calcula solo (Sueldo + Comisión).
@@ -51,6 +55,7 @@ npm run preview   # sirve /dist localmente para probar
   categorías — Estreno (ícono celeste) o Vitrina (ícono fucsia) — para diferenciar el
   tipo de vestido alquilado.
 - **Motorizado:** categoría de Egreso para gastos de delivery/mensajería (ícono de moto).
+- **Comida:** categoría de Egreso para gastos de alimentación (ícono de cubiertos).
 - **Gastos Personales:** aparece como una tienda más en el selector — úsala para separar
   gastos que no son del negocio sin mezclarlos con las cuentas de las tiendas.
 - **Buscar por contrato:** al escribir algo en el buscador (Ingresos/Egresos), la
@@ -98,6 +103,7 @@ src/
 | `descripcion` | string  | texto libre                                                                         |
 | `contrato`    | string \| null | N° de contrato del cliente, opcional (solo Ingresos)                         |
 | `abono`       | number \| null | N° de abono / pago parcial, opcional (solo Ingresos)                         |
+| `cancelado`   | boolean | Contrato pagado al 100% (se marca en el abono que lo completa)                      |
 | `metodoPago`  | string \| null | `Efectivo`, `BCP`, `Yape`, `Plin`, `Otros`, opcional                         |
 | `trabajador`  | string \| null | Nombre, solo cuando `categoria` es `Trabajadora`                             |
 | `sueldo`      | number \| null | Solo cuando `categoria` es `Trabajadora`                                     |
@@ -132,6 +138,7 @@ El puntito junto a "Control financiero" en la cabecera muestra el modo actual.
      descripcion text default '',
      contrato    text,       -- N° de contrato del cliente (opcional)
      abono       integer,    -- N° de abono / pago parcial (opcional)
+     cancelado   boolean default false,  -- contrato pagado al 100%
      metodo_pago text,       -- Efectivo, BCP, Yape, Plin, Otros (opcional)
      trabajador  text,       -- nombre, solo categoría "Trabajadora" (opcional)
      sueldo      numeric,    -- solo categoría "Trabajadora" (opcional)
@@ -153,6 +160,7 @@ El puntito junto a "Control financiero" en la cabecera muestra el modo actual.
    > alter table transacciones
    >   add column if not exists contrato text,
    >   add column if not exists abono integer,
+   >   add column if not exists cancelado boolean default false,
    >   add column if not exists metodo_pago text,
    >   add column if not exists trabajador text,
    >   add column if not exists sueldo numeric,

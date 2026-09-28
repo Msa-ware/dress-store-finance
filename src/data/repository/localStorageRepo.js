@@ -53,6 +53,8 @@ function normalizarTransaccion(datos) {
     // (ej. "Contrato 000041", "Abono 2"). Método de pago: Efectivo/BCP/Yape/Plin/Otros.
     contrato: contrato || null,
     abono: numeroOpcional(datos.abono),
+    // Contrato pagado al 100% (se marca en el abono que lo completa).
+    cancelado: Boolean(datos.cancelado),
     metodoPago: datos.metodoPago || null,
     // Pago a trabajadora (categoría "Trabajadora"): nombre + desglose sueldo/comisión.
     trabajador: trabajador || null,

@@ -3,7 +3,7 @@
 //   [icono] Descripción                       +S/ 320.00
 //           [Tienda 1]  ·  14:35
 // ---------------------------------------------------------------------------
-import { Pencil, Trash2 } from 'lucide-react';
+import { CheckCircle2, Pencil, Trash2 } from 'lucide-react';
 import Badge from '../ui/Badge';
 import { temaDeCategoria } from '../../theme/categorias';
 import { claseMetodoPago } from '../../theme/metodosPago';
@@ -11,7 +11,12 @@ import { CATEGORIA_TRABAJADORA } from '../../config/constants';
 import { formatearMoneda, formatearMontoConSigno } from '../../utils/formato';
 import { etiquetaHora } from '../../utils/fechas';
 
-export default function TarjetaMovimiento({ transaccion, onEditar, onEliminar }) {
+export default function TarjetaMovimiento({
+  transaccion,
+  onEditar,
+  onEliminar,
+  contratoCancelado = false,
+}) {
   const {
     descripcion,
     categoria,
@@ -34,9 +39,15 @@ export default function TarjetaMovimiento({ transaccion, onEditar, onEliminar })
   const esPagoTrabajadora = categoria === CATEGORIA_TRABAJADORA;
   const tituloPrincipal =
     descripcion || (esPagoTrabajadora && trabajador ? `Pago a ${trabajador}` : categoria);
+  // Cancelado propio de este abono, o heredado de otro abono del mismo contrato.
+  const estaCancelado = Boolean(transaccion.cancelado) || contratoCancelado;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 ring-1 ring-marca-100/70 transition-shadow hover:shadow-suave">
+    <div
+      className={`flex items-center gap-3 rounded-2xl bg-white px-3 py-3 transition-shadow hover:shadow-suave ${
+        estaCancelado ? 'ring-2 ring-red-300' : 'ring-1 ring-marca-100/70'
+      }`}
+    >
       {/* Icono circular temático */}
       <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${tema.claseChip}`}>
         <Icono size={20} />
@@ -44,6 +55,13 @@ export default function TarjetaMovimiento({ transaccion, onEditar, onEliminar })
 
       {/* Texto principal */}
       <div className="min-w-0 flex-1">
+        {/* Aviso grande y llamativo: el contrato ya está pagado al 100% */}
+        {estaCancelado && (
+          <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
+            <CheckCircle2 size={13} />
+            Cancelado
+          </div>
+        )}
         <p className="truncate text-sm font-semibold text-slate-800">{tituloPrincipal}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
           <Badge className="bg-marca-50 text-marca-600">{tienda}</Badge>
